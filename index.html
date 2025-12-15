@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify.com</title>
+    <link rel="icon"  href="9090033.webp">
+    <style>
+        
+        body {
+            margin: 0;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #121212 0%, #1a1a1a 100%);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            display: flex;
+            flex: 1;
+        }
+
+        .sidebar {
+            width: 250px;
+            background-color: #000000;
+            padding: 2rem 1rem;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.5);
+        }
+
+        .sidebar h3 {
+            color: #1db954;
+            margin-bottom: 1rem;
+        }
+
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .sidebar li {
+            margin-bottom: 1rem;
+        }
+
+        .sidebar a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+
+        .sidebar a:hover {
+            color: #1db954;
+        }
+
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: linear-gradient(90deg, #1db954 0%, #1ed760 100%);
+            padding: 2rem 1rem;
+            text-align: center;
+            font-size: 4rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            position: relative;
+        }
+
+        .search-bar {
+            position: absolute;
+            top: 50%;
+            right: 2rem;
+            transform: translateY(-50%);
+            display: flex;
+            align-items: center;
+        }
+
+        .search-bar input {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 20px;
+            background-color: rgba(255,255,255,0.1);
+            color: white;
+            font-size: 1rem;
+            width: 200px;
+        }
+
+        .search-bar input::placeholder {
+            color: #ccc;
+        }
+
+        .search-bar button {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            margin-left: 0.5rem;
+            cursor: pointer;
+        }
+
+        main {
+            padding: 3rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            flex: 1;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #1db954;
+            text-align: center;
+        }
+
+        .playlist {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            justify-items: center;
+        }
+
+        .song {
+            background-color: #181818;
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            width: 100%;
+            max-width: 200px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.4);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .song:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.6);
+        }
+
+        img {
+            width: 100%;
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        .song:hover img {
+            transform: scale(1.05);
+        }
+
+        .play-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: #1db954;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            opacity: 0;
+            transition: opacity 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .song:hover .play-btn {
+            opacity: 1;
+        }
+
+        p {
+            margin: 1rem 0 0 0;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        footer {
+            background-color: #000000;
+            padding: 2rem;
+            text-align: center;
+            color: #ccc;
+            margin-top: auto;
+        }
+
+        footer a {
+            color: #1db954;
+            text-decoration: none;
+            margin: 0 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 1rem;
+            }
+
+            header {
+                font-size: 3rem;
+                padding: 1.5rem 1rem;
+            }
+
+            .search-bar {
+                position: static;
+                transform: none;
+                margin-top: 1rem;
+                justify-content: center;
+            }
+
+            main {
+                padding: 2rem 1rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            .playlist {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                gap: 1.5rem;
+            }
+
+            .song {
+                max-width: 150px;
+                padding: 1rem;
+            }
+        }
+    </style>
+    
+</head>
+</head>
+<body>
+    <header>
+        <font face="Arial" color="white" size="7"><3</font>
+        <div class="search-bar">
+            <input type="text" id="search" placeholder="Search songs...">
+            <button>🔍</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="sidebar">
+            <h3>Menu</h3>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Browse</a></li>
+                <li><a href="#">Your Library</a></li>
+                <li><a href="#">Recently Played</a></li>
+                <li><a href="#">Liked Songs</a></li>
+            </ul>
+        </div>
+
+        <div class="main-content">
+            <main>
+                <h2>Top Hits</h2>
+                <div class="playlist">
+                    <div class="song">
+                        <img src="2ca2be82b0b6c74eaa54f3c75244df76.jpg" alt="still rollin">
+                        <button class="play-btn">▶</button>
+                        <p>still rollin</p>
+                    </div>
+                    <div class="song">
+                        <img src="795b59516e4552787dd0ab89e68824d9.jpg" alt="hukam">
+                        <button class="play-btn">▶</button>
+                        <p>HUKAM</p>
+                    </div>
+                    <div class="song">
+                        <img src="477021593576ce4f31d6a98ff1046728.jpg" alt="VOILENCE">
+                        <button class="play-btn">▶</button>
+                        <p>VOILENCE</p>
+                    </div>
+                    <div class="song">
+                        <img src="a803fa63b622dd67dc91672951d3625e.jpg" alt="not like us">
+                        <button class="play-btn">▶</button>
+                        <p>not like us</p>
+                    </div>
+                    <div class="song">
+                        <img src="f3ca6fb7de358d221d13f2ada7ffff64.jpg" alt="bad boy">
+                        <button class="play-btn">▶</button>
+                        <p>bad boy</p>
+                    </div>
+                    <div class="song">
+                        <img src="50fc2fe24e9fb05ff92340cd643f0057.jpg" alt="ka boom">
+                        <button class="play-btn">▶</button>
+                        <p>k.A boom</p>
+                    </div>
+                    <div class="song">
+                        <img src="827a5e55e251339e7daaf7a3aac4e4e4.jpg" alt="good FELLAS">
+                        <button class="play-btn">▶</button>
+                        <p>GOOD FELLA$</p>
+                    </div>
+                    <div class="song">
+                        <img src="8816c695ff5bacdf0e32a45b1477ca48.jpg" alt="how i met yr mother">
+                        <button class="play-btn">▶</button>
+                        <p>how i met yr mother</p>
+                    </div>
+                    <div class="song">
+                        <img src="5491a164355c2c2c7ac57cd1ee21452b.jpg" alt="choti kitty">
+                        <button class="play-btn">▶</button>
+                        <p>choti kitty</p>
+                    </div>
+                    <div class="song">
+                        <img src="a5a9965b7025760d6bc4b10394b107dc.jpg" alt="$M4L">
+                        <button class="play-btn">▶</button>
+                        <p>$M4L</p>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Yuvraj Singh Dhillon. All rights reserved.</p>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Support</a>
+    </footer>
+</body>
+</html>
